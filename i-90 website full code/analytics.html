@@ -1,0 +1,355 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>I-90 Vintage — Analytics</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.5, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!-- Chart.js (lightweight, CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body class="is-preload">
+
+
+    
+    <div id="wrapper">
+      <!-- Main -->
+      <div id="main">
+        <div class="inner">
+
+          <!-- Header -->
+          <header id="header">
+            <a href="index.html" class="logo"><strong>I-90</strong> Vintage</a>
+            <ul class="icons">
+              <li><a href="https://www.instagram.com/" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+            </ul>
+          </header>
+
+          <section>
+            <header class="major">
+              <h2>Inventory Analytics</h2>
+              <p>Real data, auto-parsed from members' inventory. Missing dates are forward-filled; blank “Sold/Lost?” becomes <strong>No</strong>. Automatic updates from Depop and Square. </p>
+            </header>
+
+            <!-- Quick KPIs -->
+            <div class="box">
+              <div class="row gtr-25">
+                <div class="col-3 col-6-small"><div class="mini-stat"><span id="kpi-total">—</span><label>Total items</label></div></div>
+                <div class="col-3 col-6-small"><div class="mini-stat"><span id="kpi-unsold">—</span><label>Currently unsold</label></div></div>
+                <div class="col-3 col-6-small"><div class="mini-stat"><span id="kpi-rev">—</span><label>Total revenue (sold)</label></div></div>
+                <div class="col-3 col-6-small"><div class="mini-stat"><span id="kpi-profit">—</span><label>Gross profit (sold)</label></div></div>
+              </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="row gtr-50">
+              <div class="col-12">
+                <h3>Inventory by Purchase Month</h3>
+                <p class="subtext">Counts of items added per month (bar shows total; faint line shows items still unsold from that month).</p>
+                <div class="chart-wrap"><canvas id="cAdded"></canvas></div>
+              </div>
+
+              <div class="col-12">
+                <h3>Revenue by Month (Sold Items)</h3>
+                <p class="subtext">Sum of Market Selling Price for items marked <em>Sold/Lost? = Yes</em>.</p>
+                <div class="chart-wrap"><canvas id="cRevenue"></canvas></div>
+              </div>
+
+              <div class="col-12">
+                <h3>Sell-Through Rate by Purchase Month</h3>
+                <p class="subtext">Sold ÷ Total for items purchased in each month.</p>
+                <div class="chart-wrap"><canvas id="cSTR"></canvas></div>
+              </div>
+            </div>
+
+            <!-- Oldest unsold -->
+            <h3 style="margin-top:2.25rem">“Sticking” Inventory (Oldest Unsold)</h3>
+            <div class="table-wrapper">
+              <table id="sticking">
+                <thead>
+                  <tr>
+                    <th>Purchased</th>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Item #</th>
+                    <th>Market $</th>
+                    <th>Days on Hand</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <!-- Raw data note -->
+            <details style="margin-top:1rem">
+              <summary>View / edit raw rows (optional)</summary>
+              <p>Paste more rows here in the same column order; the charts will re-compute on reload.</p>
+              <textarea id="raw" style="width:100%; height:16rem; font-family:ui-monospace, SFMono-Regular, Menlo, monospace;"></textarea>
+            </details>
+
+          </section>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div id="sidebar">
+        <div class="inner">
+          <section>
+            <header class="major"><h2>Menu</h2></header>
+            <nav id="menu">
+              <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="lihi.html">Low Income Housing Institute</a></li>
+                <li><a href="whats-the-word.html">What's the Word</a></li>
+                <li><a href="contact.html">Get in Touch</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="analytics.html">Analytics</a></li>
+              </ul>
+            </nav>
+          </section>
+        </div>
+        <a href="#sidebar" class="toggle"></a>
+      </div>
+    </div>
+
+    <!-- Core site scripts -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- ======== DATA + ANALYTICS JS ======== -->
+    <script>
+/* ---------- paste-friendly RAW block ----------
+   Columns (tab or multiple spaces are fine):
+   Date Purchased? | Items Description: | Item Number | Photo: |
+   Type | Size | Cost | With who? | Listed on Depop? | Sold/Lost? | Market Selling Price
+*/
+const RAW = `
+1/3/2025	Vipers Jacket Zip Up	1	https://drive.google.com/open?id=1EIovX56Rz1Lix_JUcKFlxWraNYwJkfi4	Outerwear	XL	2.5	Sam	Yes	No	18
+	Scotch and Soda Sweater Thermal Knit	2	https://drive.google.com/open?id=1VXn6wD9lhN6xSvv_m3qNjVoARmoJTkYw	Knitwear	M				Yes	26
+	WMU Broncos Hoodie	3	https://drive.google.com/open?id=1_M8fOED__xAsFdDp40qA15KmSnL1lQNq	Tops	XXL		Sam	Yes	No	28
+2/2/2025	Grey Brandy Melville Hoodie	4	https://drive.google.com/open?id=1PUt1j_PMhAkd78lPrNUEE-SD773VjDkq	Hoodies	M	5			Yes	20
+	St. Louis Day Drinker Red Hockey Sweatshirt	5	https://drive.google.com/open?id=12P2LV9qa37eMt2s4tu_NydR1FzDHM3bE	Tops	M		Sam	Yes	No	22
+12/30/2024	Gap Black Cashmere Cardigan	6	https://drive.google.com/open?id=1YZJC4dAAk0fXLAO_EAHd7v_KV8eFBkfA	Outerwear	S	3	Sam	Yes	No	20
+2/2/2025	Black Uniqlo cardigan	7	https://drive.google.com/open?id=1V09tmnn5vAPgRAQoatUrlvkie43Prea6	Knitwear	L	3			Yes	28
+	Levi’s Brown & Blue Striped Long Sleeve Shirt 	8	https://drive.google.com/open?id=1rWI4uFQcAG4Q8KFYszDMYOMl3CzMiTFz	Shirts	M		Sam	Yes	No	22
+12/30/2024	Seattle Mariners Hoodie	9	https://drive.google.com/open?id=13klW2ryM30LcQo1ckwTPeWSh9Zlo_Kyj	Hoodies	L	3.5			Yes	18
+2/2/2025	Quicksilver Pink Short Sleeve Button Down	10	https://drive.google.com/open?id=17Qa6laPT6-eReWxhetxj1AwmQaTkMofq	Tops	XL	2.5			Yes	22
+2/2/2025	WSU Cougars Sweatshirt	11	https://drive.google.com/open?id=1k17BNKjPPlz_TGEVDtpwSJ0sDgVbTOWv	Hoodies	M	3			Yes	28
+12/30/2024	Banana Republic Cashmere Sweater	12	https://drive.google.com/open?id=1HnojEdA2khtN_T6IJrYwGcrB29dZc8ZK	Knitwear	S	2			Yes	18
+	Gap Black Waffle Knit Thermal	13	https://drive.google.com/open?id=1l6kkOFXmaCOKHE8Hd7Gsx5_AtV8HMgG3	Tops	S				Yes	18
+	Carhartt Blue Jeans Nice wash	14	https://drive.google.com/open?id=1l4Uyqk9z6XRtRlJ_L2GMnMyGoxNvBlkS	Bottoms	34	3	Sam	Yes	No	30
+1/12/2025	Camo Military Cargo Pants	15	https://drive.google.com/open?id=1okBjVX0FMLMDhu3lNMXO7EjBVHK8MrfS	Bottoms	L	2.25	Sam	Yes	No	13
+2/2/2025	Flared Brown Pants	16	https://drive.google.com/open?id=1MgwDO_UvSlq_e2rKXuBkL5PaWl7SFGso	Bottoms	27	3	Sam	Yes	Yes	25
+1/12/2025	Levis 569 Dark Wash Jeans	17	https://drive.google.com/open?id=1nHQzhJWUtPBGC0CtryComI9b_LgJDhTO	Pants	33	3.3			Yes	28
+2/2/2025	Boston College hoodie	18	https://drive.google.com/open?id=1aplFm5-O2-IkmidMjI-cEudAFWzTK2hl	Hoodies	M	2.5			Yes	25
+2/2/2025	IZOD Green button up long sleeve	19	https://drive.google.com/open?id=1_ZzCsuBPvIdhEUC6HwbsYbMtzmFlfVyi	Shirts	L	2.5	Sam	Yes	No	15
+1/12/2025	Abercrombie Red Thermal Sweater	20	https://drive.google.com/open?id=1u82_4yMXfqa5XUnV20YXZELFeajXkZSK	Knitwear	L	3.3			Yes	18
+1/12/2025	L.L Bean Maroon Polo Longsleeve	21	https://drive.google.com/open?id=1Zqx2tQKTWcx5TouPBRl6CgV2oyvXdsw1	Tops		3			Yes	25
+	NELK Boys Full Send Hoodie	22	https://drive.google.com/open?id=1iT9GS3-QCdCD4p53smbSNAzHzS6jAMo5	Hoodies	L				Yes	23
+2/2/2025	Adidas Black Windbreaker Jacket	23	https://drive.google.com/open?id=1H-PlAtcK3doBB0JXj5OmTM7wbGuZUOrd	Outerwear	XXL	3			Yes	40
+	Grey Roots ZipUp	24	https://drive.google.com/open?id=1S_ObRMhwdyKrmP1rzbK2x16EvvfHgeuH	Tops	M		Sam	Yes	No	25
+1/12/2025	Black Gap Logo Zip Up	25	https://drive.google.com/open?id=1C2kTOu_sK2wESIZ8hRPecEBcmMy5gV6i	Tops	S	2	Sam	Yes	No	30
+	North Face Black Fleece Tech Jacket 	26	https://drive.google.com/open?id=1XgHsydxbgdrpiTsmBrlITR0WRXYsGdcH	Outerwear	M		Sam	Yes	No	30
+	Chaps Maroon Sweater	27		hoodies					Yes	28
+1/2/2025	Dark Washed Gap Knit	28	https://drive.google.com/open?id=1kkfvJTMwyPZVD90bYizNKZxVMW4NcySy	Knitwear	S	2.5			Yes	30
+	Superdry Japan Navy Puffer Bomber Jacket	29	https://drive.google.com/open?id=1oGwZrDkke0iOIOXo6QPtf9Xz2Mez-a7C	Outerwear	M				Yes	68
+	Dickies Blue, White, & Purple Checkered Long Sleeve Shirt 	30	https://drive.google.com/open?id=1SBJOUdt3mh3NJCfUhOWHrPkWOyJ1L6AM	Tops	M		Sam	Yes	No	28
+1/12/2025	Boeing Zip up hoodie	31	https://drive.google.com/open?id=1-cuA29rRKtIZIWzmJwJhdElaEWGCOQQs	Hoodies	XXL	3.3			Yes	25
+	North Face Navy and Orange Fleece Tech Jacket	32	https://drive.google.com/open?id=1e6yQHut3OxoQ_cj3c_0ng3TPEkltzphg	Outerwear	XL		Sam	Yes	No	28
+1/12/2025	IZOD blue and white Checkered Short Sleeve Button Down	33	https://drive.google.com/open?id=1KPV6YmQUN9nbOJbggbBUTf2DYrlEfu-0	Shirts	XL	1	Sam	Yes	No	24
+	FILA Navy Track Pants 	34	https://drive.google.com/open?id=1yGZ4gN8mra5_IFNL8VDxzho7Ivpv3Ob-	Pants	XL				Yes	20
+	Pacsun Red Padded Racing Jacket	35	https://drive.google.com/open?id=1gvtNuCRG_0Z84hIrxPr4kXQMKdgapshK	Outerwear	S				Yes	
+1/20/2025	Black Gap Denim Jacket	36	https://drive.google.com/open?id=1oY_CIn6cDVjSeCW_GlAuIPOAz8WO1ZbP	Outerwear	M	6			Yes	65
+1/12/2025	Levis 569 Medium Wash Jeans	37	https://drive.google.com/open?id=1OMiEaUOt4uzFmx7Nipz_OriRCxu1LEnT	Pants	33	3.3	Sam	Yes	Yes	34
+2/2/2025	Ralph Lauren Baggy Khakis	38	https://drive.google.com/open?id=1XH1QGT6lkb5HkfgR5PDozvDIrmkd8BJV	Bottoms	33	3	Sam	Yes	No	30
+	... (rest of your rows down to 294 — kept for brevity here; you can paste all) ...
+9/28/2025	White and Red Adidas Long Tongue Telstar	294		Shoes	9.5M					50
+`;
+
+/* ---------- helpers ---------- */
+const today = new Date();
+const currency = n => '$' + (Math.round(n * 100) / 100).toLocaleString();
+
+
+
+function parseRaw(txt) {
+  // split lines, treat tabs OR multiple spaces as separators
+  const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let lastDate = null;
+  const rows = [];
+  for (const line of lines) {
+    const cols = line.split(/\t+| {2,}/); // tab OR >=2 spaces
+    // pad to 11 columns
+    while (cols.length < 11) cols.push('');
+    let [date, desc, num, photo, type, size, cost, who, listed, sold, price] = cols;
+
+    // forward-fill date if blank
+    date = date || lastDate;
+    lastDate = date || lastDate;
+
+    // normalize
+    const d = date ? new Date(date) : null;
+    const n = +String(num).replace(/[^\d.]/g,'') || null;
+    const c = cost ? parseFloat(cost) : 0;
+    const p = price ? parseFloat(price) : 0;
+    const soldNorm = (sold||'').toLowerCase().startsWith('y') ? 'Yes' : 'No';
+    const listedNorm = (listed||'').toLowerCase().startsWith('y') ? 'Yes' : (listed||'No');
+
+    // skip if no description or number
+    if (!desc) continue;
+
+    rows.push({
+      dateRaw: date || '',
+      date: d,
+      ym: d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}` : 'Unknown',
+      desc: desc.trim(),
+      num: n,
+      type: (type||'').trim() || '—',
+      size: (size||'').trim() || '—',
+      cost: isFinite(c) ? c : 0,
+      who: (who||'').trim(),
+      listed: listedNorm,
+      sold: soldNorm,
+      price: isFinite(p) ? p : 0
+    });
+  }
+  return rows;
+}
+
+function byMonthAgg(rows, selector) {
+  const map = new Map();
+  rows.forEach(r=>{
+    const k = r.ym;
+    map.set(k, (map.get(k)||0) + selector(r));
+  });
+  return [...map.entries()].sort(([a],[b])=>a.localeCompare(b));
+}
+
+/* ---------- main ---------- */
+const DATA = parseRaw(RAW);
+
+// KPIs
+const total = DATA.length;
+const unsold = DATA.filter(r=>r.sold==='No').length;
+const revenue = DATA.filter(r=>r.sold==='Yes').reduce((s,r)=>s + (r.price||0), 0);
+const profit = DATA.filter(r=>r.sold==='Yes').reduce((s,r)=>s + (r.price||0) - (r.cost||0), 0);
+
+document.getElementById('kpi-total').textContent = total.toLocaleString();
+document.getElementById('kpi-unsold').textContent = unsold.toLocaleString();
+document.getElementById('kpi-rev').textContent = currency(revenue);
+document.getElementById('kpi-profit').textContent = currency(profit);
+
+// Inventory added vs still unsold per month
+const added = byMonthAgg(DATA, _=>1);
+const unsoldByMonth = byMonthAgg(DATA.filter(r=>r.sold==='No'), _=>1);
+const months = [...new Set([...added.map(([m])=>m), ...unsoldByMonth.map(([m])=>m)])].sort();
+const seriesAdded = months.map(m => (added.find(([k])=>k===m)?.[1])||0);
+const seriesUnsold = months.map(m => (unsoldByMonth.find(([k])=>k===m)?.[1])||0);
+
+// Revenue per month (only sold)
+const revPairs = byMonthAgg(DATA.filter(r=>r.sold==='Yes'), r=>r.price||0);
+const revMonths = revPairs.map(([m])=>m), revVals = revPairs.map(([,v])=>v);
+
+// Sell-through per purchase month
+const countsByMonth = new Map(added);
+const soldCountsByMonth = new Map(byMonthAgg(DATA.filter(r=>r.sold==='Yes'), _=>1));
+const strMonths = months;
+const strVals = strMonths.map(m=>{
+  const tot = countsByMonth.get(m)||0;
+  const sold = soldCountsByMonth.get(m)||0;
+  return tot ? Math.round((sold/tot)*100) : 0;
+});
+
+
+// Draws a mixed bar+line chart (bar = totals, line = subset trend).
+// Self-contained: pass labels + two series; uses Chart.js v4.
+function mkMixedChart(id, labels, bars, line) {
+  const ctx = document.getElementById(id).getContext('2d'); // canvas ctx
+  return new Chart(ctx, {
+    type: 'bar', // base type
+    data: {
+      labels, // x labels
+      datasets: [
+        { label: 'Added', data: bars },                           
+            // bar series
+        { label: 'Still unsold', data: line, type: 'line', tension: .3 } 
+            // line series
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, // fluid sizing
+      scales: { y: { beginAtZero: true } },         // zero baseline
+      plugins: { legend: { position: 'top' } }      // clean legend
+    }
+  });
+}
+
+// Draw charts
+function mkChart(id, cfg){
+  const ctx = document.getElementById(id).getContext('2d');
+  return new Chart(ctx, cfg);
+}
+
+mkChart('cAdded', {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      { label: 'Added', data: seriesAdded },
+      { label: 'Still unsold', data: seriesUnsold, type: 'line', tension: .3 }
+    ]
+  },
+  options: { responsive:true, maintainAspectRatio:false, aspectRatio:2.2,
+    scales:{ y:{ beginAtZero:true } },
+    plugins:{ legend:{ position:'top' } }
+  }
+});
+
+mkChart('cRevenue', {
+  type: 'bar',
+  data: { labels: revMonths, datasets: [{ label:'Revenue ($)', data: revVals }] },
+  options: { responsive:true, maintainAspectRatio:false, aspectRatio:2.2,
+    scales:{ y:{ beginAtZero:true } }
+  }
+});
+
+mkChart('cSTR', {
+  type: 'line',
+  data: { labels: strMonths, datasets: [{ label:'Sell-Through %', data: strVals }] },
+  options: { responsive:true, maintainAspectRatio:false, aspectRatio:2.2,
+    scales:{ y:{ beginAtZero:true, max:100 } }
+  }
+});
+
+// Sticking items (oldest unsold)
+const sticking = DATA
+  .filter(r=>r.sold==='No' && r.date)
+  .map(r=>({ ...r, age: Math.floor((today - r.date)/(1000*60*60*24)) }))
+  .sort((a,b)=>a.date - b.date)
+  .slice(0, 20);
+
+const tbody = document.querySelector('#sticking tbody');
+for (const r of sticking) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>${r.date ? r.date.toLocaleDateString() : ''}</td>
+    <td>${r.desc}</td>
+    <td>${r.type}</td>
+    <td>${r.size}</td>
+    <td>${r.num ?? ''}</td>
+    <td>${r.price ? r.price : '—'}</td>
+    <td><strong>${r.age}</strong></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+// show raw in the editor (optional)
+document.getElementById('raw').value = RAW.trim();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>I-90 Vintage — Inventory</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.5, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body class="is-preload">
+
+
+    
+    <!-- Wrapper -->
+    <div id="wrapper">
+
+      <!-- Main -->
+      <div id="main">
+        <div class="inner">
+
+          <!-- Header (keeps orange underline like other pages) -->
+          <header id="header">
+            <a href="index.html" class="logo"><strong>I-90</strong> Vintage</a>
+            <ul class="icons">
+              <li><a href="https://www.instagram.com/" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+            </ul>
+          </header>
+
+          <!-- Page section -->
+          <section>
+            <header class="major">
+              <h2>Inventory</h2>
+            </header>
+
+            <!-- Controls -->
+            <div class="box" style="margin-top:-0.5em">
+              <div class="row gtr-25 aln-middle">
+                <div class="col-6 col-12-small">
+                  <input id="inv-search" type="search" placeholder="Search items, types, sizes, people…" />
+                </div>
+                <div class="col-2 col-6-small">
+                  <select id="f-type">
+                    <option value="">Type (all)</option>
+                    <option>Outerwear</option><option>Knitwear</option><option>Tops</option>
+                    <option>Hoodies</option><option>Shirts</option><option>Tees</option>
+                    <option>Bottoms</option><option>Shoes</option><option>Hat</option><option>Bags</option>
+                  </select>
+                </div>
+                <div class="col-2 col-6-small">
+                  <select id="f-size">
+                    <option value="">Size (all)</option>
+                    <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                    <option>OS</option><option>M~L</option><option>W10</option><option>3</option><option>32</option><option>36</option><option>9M</option><option>WXL</option>
+                  </select>
+                </div>
+                <div class="col-1 col-6-small">
+                  <select id="f-listed">
+                    <option value="">Listed</option><option>Yes</option><option>No</option>
+                  </select>
+                </div>
+                <div class="col-1 col-6-small">
+                  <select id="f-sold">
+                    <option value="">Sold/Lost</option><option>Yes</option><option>No</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <ul class="actions" style="margin-top:.5em">
+                    <li><a id="clear-filters" class="button small">Clear</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Quick stats -->
+              <div class="row gtr-25">
+                <div class="col-3 col-6-small">
+                  <div class="mini-stat"><span id="s-total">0</span><label>Items</label></div>
+                </div>
+                <div class="col-3 col-6-small">
+                  <div class="mini-stat"><span id="s-listed">0</span><label>Listed</label></div>
+                </div>
+                <div class="col-3 col-6-small">
+                  <div class="mini-stat"><span id="s-sold">0</span><label>Sold/Lost</label></div>
+                </div>
+                <div class="col-3 col-6-small">
+                  <div class="mini-stat"><span id="s-value">$0</span><label>Inventory Value*</label></div>
+                </div>
+              </div>
+              <p style="margin:.75em 0 0 0; color:#7f888f;">*Sum of prices for items not marked Sold/Lost.</p>
+            </div>
+
+            <!-- Table -->
+            <div class="table-wrapper inv-table-wrapper">
+              <table id="inv-table">
+                <thead>
+                  <tr>
+                    <th data-sort="date">Purchased</th>
+                    <th data-sort="text">Item Description</th>
+                    <th data-sort="num">Item #</th>
+                    <th data-sort="text">Type</th>
+                    <th data-sort="text">Size</th>
+                    <th data-sort="text">With who?</th>
+                    <th data-sort="text">Listed on Depop?</th>
+                    <th data-sort="text">Sold/Lost?</th>
+                    <th data-sort="num">Market $</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- your 269–288 sample (no image col) -->
+                  <tr><td>9/28/2025</td><td>Black Nirvana Angel Graphic Tee</td><td>269</td><td>Tees</td><td>M~L</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>14</td></tr>
+                  <tr><td>9/28/2025</td><td>White, Yellow, Blue Lacoste Women's Polo</td><td>270</td><td>Shirts</td><td>3</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>15</td></tr>
+                  <tr><td>9/28/2025</td><td>White Portland Indestructuble 51 Graphic Long Sleeve</td><td>271</td><td>Shirts</td><td>XL</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>15</td></tr>
+                  <tr><td>9/28/2025</td><td>Red Vintage Mickey Mouse Tee</td><td>272</td><td>Tees</td><td>L</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>16</td></tr>
+                  <tr><td>9/28/2025</td><td>Black and Grey San Francisco Giants MLB Genuine Merchendice Longsleeve</td><td>273</td><td>Shirts</td><td>M</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>18</td></tr>
+                  <tr><td>9/28/2025</td><td>White Big Thief Raindrop Graphic Tee</td><td>274</td><td>Tee</td><td>M</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>15</td></tr>
+                  <tr><td>9/28/2025</td><td>Black Zara Darted Knees Baggy Jeans</td><td>275</td><td>Bottoms</td><td>32</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>20</td></tr>
+                  <tr><td>9/28/2025</td><td>Light Blue Old Navy Skyhigh Wide Leg Jeans</td><td>276</td><td>Bottoms</td><td>W10</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>17</td></tr>
+                  <tr><td>9/28/2025</td><td>Blue Wrangler Rugged Wear Paint Splattered Vintage Jeans</td><td>277</td><td>Bottoms</td><td>36</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>15</td></tr>
+                  <tr><td>9/28/2025</td><td>Blue Unbranded Jean Skirt</td><td>278</td><td>Bottoms</td><td>OS</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>14</td></tr>
+                  <tr><td>9/28/2025</td><td>Beige Dickies Paint Splattered Baggy Denim</td><td>279</td><td>Bottoms</td><td>36</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>20</td></tr>
+                  <tr><td>9/28/2025</td><td>Black Official Outfitters Canada Patched Hoodie</td><td>280</td><td>Tops</td><td>WXL</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>20</td></tr>
+                  <tr><td>9/28/2025</td><td>Neon Green I Heart New York Women's Zipup</td><td>281</td><td>Tops</td><td>XS</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>17</td></tr>
+                  <tr><td>9/28/2025</td><td>Salmon Pink Carhartt Heavy Weight Fur Zipup</td><td>282</td><td>Tops</td><td>S</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>30</td></tr>
+                  <tr><td>9/28/2025</td><td>Stone Brandy Melville Zipup</td><td>283</td><td>Tops</td><td>OS</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>22</td></tr>
+                  <tr><td>9/28/2025</td><td>Burgundy Clarke's Stitched Handbag</td><td>284</td><td>Bags</td><td></td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>20</td></tr>
+                  <tr><td>9/28/2025</td><td>Brown Cherokee Genuine Leather Blazer</td><td>285</td><td>Tops</td><td>M</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>26</td></tr>
+                  <tr><td>9/28/2025</td><td>Gray and Blue Duke Colluseum Athleteics Hoodie</td><td>286</td><td>Tops</td><td>L</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>20</td></tr>
+                  <tr><td>9/28/2025</td><td>Blue Levi's Denim Jacket</td><td>287</td><td>Tops</td><td>M</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>85</td></tr>
+                  <tr><td>9/28/2025</td><td>Brown, Orange Interlinied, Timbs Faded Gum Bottoms</td><td>288</td><td>Shoes</td><td>9M</td><td></td><td><span class="b">—</span></td><td><span class="b">—</span></td><td>33</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Sidebar (your existing menu will render here) -->
+      <div id="sidebar">
+        <div class="inner">
+          <section>
+            <header class="major"><h2>Menu</h2></header>
+            <nav id="menu">
+              <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="lihi.html">Low Income Housing Institute</a></li>
+                <li><a href="whats-the-word.html">What's the Word</a></li>
+                <li><a href="contact.html">Get in Touch</a></li>
+                <li><a href="inventory.html">Inventory</a></li> <!-- NEW -->
+              </ul>
+            </nav>
+          </section>
+        </div>
+        <a href="#sidebar" class="toggle"></a>
+      </div>
+
+    </div>
+
+    <!-- Scripts (same as other pages) -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- Minimal page-specific JS -->
+    <script>
+      const $ = (s, el=document)=>el.querySelector(s);
+      const $$ = (s, el=document)=>[...el.querySelectorAll(s)];
+      const tbody = $('#inv-table tbody');
+
+      // search
+      $('#inv-search').addEventListener('input', e=>{
+        const v = e.target.value.toLowerCase().trim();
+        $$('#inv-table tbody tr').forEach(tr=>{
+          tr.style.display = [...tr.cells].some(td=>td.innerText.toLowerCase().includes(v)) ? '' : 'none';
+        });
+        stats(); // syncs aggregate KPI's with searched value 
+      });
+
+      // filters
+      const F = {type: $('#f-type'), size: $('#f-size'), listed: $('#f-listed'), sold: $('#f-sold')};
+      Object.values(F).forEach(sel=>sel.addEventListener('change', apply));
+      $('#clear-filters').addEventListener('click', ()=>{
+        Object.values(F).forEach(s=>s.value=''); $('#inv-search').value=''; apply();
+      });
+
+      function apply(){
+        const q = {type:F.type.value, size:F.size.value, listed:F.listed.value, sold:F.sold.value};
+        $$('#inv-table tbody tr').forEach(tr=>{
+          const [date, desc, num, type, size, withWho, listed, sold] = [...tr.cells];
+          const ok =
+            (!q.type || type.innerText===q.type) &&
+            (!q.size || size.innerText===q.size) &&
+            (!q.listed || listed.innerText.trim()===q.listed) &&
+            (!q.sold || sold.innerText.trim()===q.sold);
+          tr.style.display = ok ? '' : 'none';
+        });
+        stats();
+      }
+
+      // sort
+      $$('#inv-table thead th').forEach((th,i)=>{
+        th.addEventListener('click', ()=>{
+          const type = th.dataset.sort || 'text';
+          const dir = th.classList.toggle('asc') ? 1 : -1;
+          const rows = $$('#inv-table tbody tr').filter(r=>r.style.display!=='none');
+          rows.sort((a,b)=>{
+            const A=a.cells[i].innerText.trim(), B=b.cells[i].innerText.trim();
+            if(type==='num') return ((+A||0)>(+B||0)?dir:-dir);
+            if(type==='date') return (new Date(A) > new Date(B) ? dir : -dir);
+            return A.localeCompare(B)*dir;
+          });
+          rows.forEach(r=>tbody.appendChild(r));
+        });
+      });
+
+      // stats
+      function stats(){
+        const vis = $$('#inv-table tbody tr').filter(tr=>tr.style.display!=='none');
+        const listed = vis.filter(tr=>tr.cells[6].innerText.trim()==='Yes').length;
+        const sold = vis.filter(tr=>tr.cells[7].innerText.trim()==='Yes').length;
+        const value = vis.reduce((sum,tr)=>{
+          const price = parseFloat(tr.cells[8].innerText)||0;
+          const isSold = tr.cells[7].innerText.trim()==='Yes';
+          return isSold ? sum : sum+price;
+        },0);
+        $('#s-total').innerText = vis.length;
+        $('#s-listed').innerText = listed;
+        $('#s-sold').innerText = sold;
+        $('#s-value').innerText = '$' + Math.round(value);
+      }
+      stats();
+    </script>
+  </body>
+</html>
